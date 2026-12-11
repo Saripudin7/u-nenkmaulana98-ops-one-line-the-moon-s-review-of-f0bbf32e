@@ -16,13 +16,17 @@ ENTRY = (
 MAX_CHARS = 140
 
 
-def main() -> None:
-    if not 1 <= len(ENTRY) <= MAX_CHARS:
+def validate_entry(text: str) -> None:
+    if not 1 <= len(text) <= MAX_CHARS:
         raise SystemExit(
-            f"entry is {len(ENTRY)} characters; must be 1-{MAX_CHARS}"
+            f"entry is {len(text)} characters; must be 1-{MAX_CHARS}"
         )
-    if ENTRY.strip() != ENTRY or "\n" in ENTRY or "\r" in ENTRY:
+    if text.strip() != text or "\n" in text or "\r" in text:
         raise SystemExit("entry must be exactly one line, no surrounding space")
+
+
+def main() -> None:
+    validate_entry(ENTRY)
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT", "/output")
     os.makedirs(out_dir, exist_ok=True)
